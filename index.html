@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee7dc">
+<title>THE DAILY EDIT</title>
+<style>
+:root {
+--cream:#f5f0e8;
+--beige:#e8ddce;
+--brown:#594637;
+--dark:#30271f;
+--gold:#a88b60;
+--white:#fffdf9;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--cream);
+color:var(--dark);
+font-family:Georgia,serif;
+}
+header{
+text-align:center;
+padding:28px 15px 20px;
+background:var(--white);
+border-bottom:1px solid var(--beige);
+}
+.logo{
+font-size:25px;
+letter-spacing:4px;
+color:var(--brown);
+}
+.subtitle{
+font-size:10px;
+letter-spacing:3px;
+margin-top:8px;
+color:var(--gold);
+}
+.language{
+margin-top:18px;
+border:1px solid var(--gold);
+background:transparent;
+color:var(--brown);
+padding:8px 16px;
+border-radius:20px;
+}
+main{
+max-width:650px;
+margin:auto;
+padding:20px 16px 50px;
+}
+.welcome{padding:25px 5px}
+.welcome h1{
+font-size:29px;
+font-weight:normal;
+margin:0 0 8px;
+}
+.welcome p{
+color:#887867;
+font-size:14px;
+}
+.date{
+color:var(--gold);
+font-size:12px;
+letter-spacing:1px;
+}
+nav{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:9px;
+margin:15px 0 22px;
+}
+nav button{
+background:var(--beige);
+border:0;
+border-radius:12px;
+padding:13px 5px;
+color:var(--brown);
+font-family:Georgia,serif;
+font-size:12px;
+}
+nav button.active{
+background:var(--brown);
+color:white;
+}
+.panel{
+display:none;
+background:var(--white);
+border:1px solid var(--beige);
+border-radius:16px;
+padding:20px;
+}
+.panel.active{display:block}
+h2{
+font-weight:normal;
+font-size:23px;
+color:var(--brown);
+margin:0 0 8px;
+}
+.description{
+color:#958574;
+font-size:13px;
+margin-bottom:20px;
+}
+label{
+display:block;
+font-size:13px;
+color:var(--brown);
+margin:16px 0 7px;
+}
+textarea{
+width:100%;
+padding:13px;
+border:1px solid var(--beige);
+border-radius:9px;
+background:#fffefa;
+color:var(--dark);
+font:14px Arial,sans-serif;
+min-height:110px;
+resize:vertical;
+}
+.save{
+margin-top:14px;
+background:var(--brown);
+color:white;
+border:0;
+border-radius:9px;
+padding:12px 20px;
+font-family:Georgia,serif;
+}
+.item{
+display:flex;
+align-items:center;
+gap:10px;
+padding:12px 0;
+border-bottom:1px solid var(--beige);
+font-size:14px;
+}
+.item input{
+width:18px;
+height:18px;
+accent-color:var(--brown);
+}
+footer{
+text-align:center;
+padding:25px 10px;
+color:var(--gold);
+font-size:10px;
+letter-spacing:2px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">THE DAILY EDIT</div>
+<div class="subtitle">A LITTLE MORE INTENTION, EVERY DAY</div>
+<button class="language" id="language" onclick="toggleLanguage()">SRPSKI / ENGLISH</button>
+</header>
+
+<main>
+<section class="welcome">
+<div class="date" id="today"></div>
+<h1 id="welcomeTitle">Your life, beautifully organized.</h1>
+<p id="welcomeText">Make space for the things that matter.</p>
+</section>
+
+<nav>
+<button class="active" onclick="showPanel('daily',this)" data-en="Daily" data-sr="Dnevni">Daily</button>
+<button onclick="showPanel('weekly',this)" data-en="Weekly" data-sr="Nedeljni">Weekly</button>
+<button onclick="showPanel('habits',this)" data-en="Habits" data-sr="Navike">Habits</button>
+<button onclick="showPanel('beauty',this)" data-en="Beauty" data-sr="Nega">Beauty</button>
+<button onclick="showPanel('selfcare',this)" data-en="Self-care" data-sr="Briga o sebi">Self-care</button>
+<button onclick="showPanel('goals',this)" data-en="My goals" data-sr="Moji ciljevi">My goals</button>
+</nav>
+
+<section class="panel active" id="daily">
+<h2 data-en="Daily planner" data-sr="Dnevni planer">Daily planner</h2>
+<p class="description" data-en="A fresh page, a fresh beginning." data-sr="Nova stranica, novi početak.">A fresh page, a fresh beginning.</p>
+<label data-en="Today's priorities" data-sr="Današnji prioriteti">Today's priorities</label>
+<textarea id="priorities" placeholder="Write your priorities..."></textarea>
+<label data-en="My schedule" data-sr="Moj raspored">My schedule</label>
+<textarea id="schedule" placeholder="Write your schedule..."></textarea>
+<label data-en="Notes" data-sr="Beleške">Notes</label>
+<textarea id="notes" placeholder="Anything on your mind..."></textarea>
+<button class="save" onclick="saveFields(['priorities','schedule','notes'])" data-en="Save my day" data-sr="Sačuvaj dan">Save my day</button>
+</section>
+
+<section class="panel" id="weekly">
+<h2 data-en="Weekly planner" data-sr="Nedeljni planer">Weekly planner</h2>
+<p class="description" data-en="Plan your week with intention." data-sr="Isplaniraj svoju nedelju.">Plan your week with intention.</p>
+<label data-en="This week's focus" data-sr="Fokus ove nedelje">This week's focus</label>
+<textarea id="weekfocus"></textarea>
+<label data-en="Plans and appointments" data-sr="Planovi i obaveze">Plans and appointments</label>
+<textarea id="weekplans"></textarea>
+<button class="save" onclick="saveFields(['weekfocus','weekplans'])" data-en="Save week" data-sr="Sačuvaj nedelju">Save week</button>
+</section>
+
+<section class="panel" id="habits">
+<h2 data-en="Habit tracker" data-sr="Praćenje navika">Habit tracker</h2>
+<p class="description" data-en="Small steps create beautiful routines." data-sr="Mali koraci stvaraju lepe navike.">Small steps create beautiful routines.</p>
+<div id="habitList"></div>
+</section>
+
+<section class="panel" id="beauty">
+<h2 data-en="Beauty routine" data-sr="Beauty rutina">Beauty routine</h2>
+<p class="description" data-en="Your personal care notes." data-sr="Beleške o tvojoj nezi.">Your personal care notes.</p>
+<label data-en="Morning routine" data-sr="Jutarnja rutina">Morning routine</label>
+<textarea id="morning"></textarea>
+<label data-en="Evening routine" data-sr="Večernja rutina">Evening routine</label>
+<textarea id="evening"></textarea>
+<label data-en="Products I use" data-sr="Proizvodi koje koristim">Products I use</label>
+<textarea id="products"></textarea>
+<button class="save" onclick="saveFields(['morning','evening','products'])" data-en="Save routine" data-sr="Sačuvaj rutinu">Save routine</button>
+</section>
+
+<section class="panel" id="selfcare">
+<h2 data-en="Self-care" data-sr="Briga o sebi">Self-care</h2>
+<p class="description" data-en="Make a little time for yourself." data-sr="Odvoji malo vremena za sebe.">Make a little time for yourself.</p>
+<div id="careList"></div>
+<label data-en="How am I feeling today?" data-sr="Kako se danas osećam?">How am I feeling today?</label>
+<textarea id="feeling"></textarea>
+<button class="save" onclick="saveFields(['feeling'])" data-en="Save" data-sr="Sačuvaj">Save</button>
+</section>
+
+<section class="panel" id="goals">
+<h2 data-en="My goals" data-sr="Moji ciljevi">My goals</h2>
+<p class="description" data-en="Dream it. Plan it. Do it." data-sr="Zamisli. Isplaniraj. Ostvari.">Dream it. Plan it. Do it.</p>
+<label data-en="My goals" data-sr="Moji ciljevi">My goals</label>
+<textarea id="goalsText"></textarea>
+<label data-en="My little wins" data-sr="Moji mali uspesi">My little wins</label>
+<textarea id="wins"></textarea>
+<button class="save" onclick="saveFields(['goalsText','wins'])" data-en="Save goals" data-sr="Sačuvaj ciljeve">Save goals</button>
+</section>
+</main>
+
+<footer>THE DAILY EDIT · MAKE EVERY DAY COUNT</footer>
+
+<script>
+let lang=localStorage.getItem('dailyLang')||'en';
+
+const translations={
+en:{
+welcome:"Your life, beautifully organized.",
+text:"Make space for the things that matter.",
+habits:["Drink water","Move your body","Read a little","Keep my space tidy","Take time to relax"],
+care:["Take a few quiet minutes","Enjoy a favorite activity","Spend time outdoors","Get enough rest"]
+},
+sr:{
+welcome:"Tvoj život, lepo organizovan.",
+text:"Napravi mesta za ono što je važno.",
+habits:["Pijem dovoljno vode","Krećem se","Čitam malo","Sređujem svoj prostor","Odvajam vreme za odmor"],
+care:["Odvajam vreme za mir","Uživam u omiljenoj aktivnosti","Boravim napolju","Dovoljno se odmaram"]
+}
+};
+
+function toggleLanguage(){
+lang=lang==='en'?'sr':'en';
+localStorage.setItem('dailyLang',lang);
+applyLanguage();
+}
+
+function applyLanguage(){
+document.documentElement.lang=lang;
+document.getElementById('welcomeTitle').textContent=translations[lang].welcome;
+document.getElementById('welcomeText').textContent=translations[lang].text;
+
+document.querySelectorAll('[data-en]').forEach(el=>{
+el.textContent=el.dataset[lang];
+});
+
+document.getElementById('language').textContent=
+lang==='en'?'SRPSKI / ENGLISH':'ENGLISH / SRPSKI';
+
+document.getElementById('today').textContent=
+new Date().toLocaleDateString(lang==='en'?'en-US':'sr-Latn-RS',{
+weekday:'long',
+year:'numeric',
+month:'long',
+day:'numeric'
+});
+
+buildLists();
+}
+
+function showPanel(id,button){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+button.classList.add('active');
+}
+
+function saveFields(ids){
+ids.forEach(id=>{
+localStorage.setItem('daily_'+id,document.getElementById(id).value);
+});
+alert(lang==='en'?'Saved successfully!':'Uspešno sačuvano!');
+}
+
+function loadFields(){
+document.querySelectorAll('textarea').forEach(el=>{
+el.value=localStorage.getItem('daily_'+el.id)||'';
+});
+}
+
+function buildLists(){
+const habits=translations[lang].habits;
+const care=translations[lang].care;
+
+document.getElementById('habitList').innerHTML=habits.map((item,i)=>
+`<label class="item"><input type="checkbox" data-check="habit${i}"> ${item}</label>`
+).join('');
+
+document.getElementById('careList').innerHTML=care.map((item,i)=>
+`<label class="item"><input type="checkbox" data-check="care${i}"> ${item}</label>`
+).join('');
+
+document.querySelectorAll('[data-check]').forEach(el=>{
+el.checked=localStorage.getItem('daily_'+el.dataset.check)==='true';
+el.addEventListener('change',()=>{
+localStorage.setItem('daily_'+el.dataset.check,el.checked);
+});
+});
+}
+
+loadFields();
+applyLanguage();
+</script>
+</body>
+</html>
